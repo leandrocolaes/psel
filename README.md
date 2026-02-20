@@ -1,6 +1,6 @@
 # Obsidian Web
 
-![img/Screenshot_20260220_162927.png](Screenshot_20260220_162927.png)
+![Screenshot_20260220_162927.png](img/Screenshot_20260220_162927.png)
 
 O projeto visa estruturar o básico de um backend Go usando proxy para o PSEl do PATOS tentei implementar um gerenciador e editor de md utilizando como exemplo o Obsidian.
 
