@@ -1,0 +1,59 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  color: white;
+}
+
+/* This container holds both the Art and the Menu */
+#main-layout {
+  display: flex;
+  flex-direction: column; /* This forces them to stack vertically */
+  align-items: center; /* This centers them relative to each other */
+}
+
+#homepage-container {
+  color: #8a5cf6;
+}
+
+/* 1. Style the Pop-up Box */
+dialog {
+  background-color: #1e1e1e;
+  border: 1px solid #8a5cf6; /* Purple border */
+  border-radius: 8px;
+  padding: 20px;
+  width: 300px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+/* 2. Style the background overlay */
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.7); /* 70% dark transparency */
+}
+
+/* 3. Style the Input and Buttons */
+#file-input {
+  width: 90%;
+  padding: 10px;
+  background-color: #2a2a2a;
+  color: #dcd7ba;
+  border: 1px solid #555;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+button {
+  background-color: #8a5cf6;
+  color: #1e1e1e;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#btn-cancel {
+  background-color: #555;
+  color: white;
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <title>Obsidian Web</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="main-layout">
+      <div
+        id="homepage-container"
+        style="white-space: pre; font-family: monospace; overflow-x: auto"
+      ></div>
+
+      <table
+        style="
+          width: 100%;
+          border-collapse: collapse;
+          border: none;
+          margin-top: 20px;
+        "
+      >
+        <tr id="find-file" style="cursor: pointer">
+          <td style="border: none; text-align: center">
+            <span style="color: #8a5cf6">  </span>
+            <span style="color: #dcd7ba">Find File</span>
+          </td>
+        </tr>
+        <tr id="new-file" style="cursor: pointer">
+          <td style="border: none; text-align: center">
+            <span style="color: #8a5cf6">  </span>
+            <span style="color: #dcd7ba">New File</span>
+          </td>
+        </tr>
+      </table>
+    </div>
+    <dialog id="file-modal">
+      <div style="margin-bottom: 15px">
+        <span style="color: #dcd7ba; font-family: monospace; font-size: 1.2em"
+          >Name</span
+        >
+      </div>
+
+      <input type="text" id="file-input" placeholder="daily" />
+
+      <div
+        style="
+          display: flex;
+          justify-content: flex-end;
+          gap: 10px;
+          margin-top: 20px;
+        "
+      >
+        <button id="btn-cancel">Cancel</button>
+        <button id="btn-confirm">Open</button>
+      </div>
+    </dialog>
+    <script src="script.js"></script>
+  </body>
+</html>
