@@ -55,7 +55,7 @@ func handleConn(conn net.Conn) {
 	case "/style.css":
 		filename = "../files/style.css"
 	default:
-		filename = "../" + path
+		filename = ".." + path
 	}
 	bodyBytes, err := os.ReadFile(filename)
 	if err != nil {

@@ -6,6 +6,7 @@ import (
 	"log"
 	"net"
 	"os"
+	"strings"
 )
 
 func main() {
@@ -36,6 +37,14 @@ func createFile(filename string) {
 	defer file.Close()
 }
 
+func saveFile(filename string, text string) {
+	pathFile := fmt.Sprintf("../archive/%s.md", filename)
+	err := os.WriteFile(pathFile, []byte(text), 0644)
+	if err != nil {
+		fmt.Printf("Erro ao escrever %v\n", err)
+	}
+}
+
 func handleConn(conn net.Conn) {
 	defer conn.Close()
 
@@ -49,7 +58,16 @@ func handleConn(conn net.Conn) {
 	}
 
 	Request := string(buf[:n])
-	createFile(Request[:len(Request)-1])
+	lines := strings.Split(Request, "\n")
+	filename := strings.TrimSpace(lines[1])
+	path := strings.TrimSpace(lines[0])
+	textData := strings.Join(lines[2:], "\n")
 
+	if path == "createFile" {
+		createFile(filename[:len(filename)-1])
+	} else {
+		saveFile(filename, textData)
+	}
 	fmt.Printf("Resquest: %s", Request)
+	fmt.Printf("Conteúdo escrito: %s", textData)
 }

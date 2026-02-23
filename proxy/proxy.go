@@ -81,7 +81,7 @@ func reverseProxy(conn net.Conn) {
 		conn.Write([]byte(header))
 		conn.Write([]byte(message))
 	case "POST":
-		fmt.Fprintf(postConn, "%s\n", body) // enviando o nome do arquivo a ser criado para o postConn
+		fmt.Fprintf(postConn, "%s\n %s\n", path, body) // enviando o nome do arquivo a ser criado para o postConn
 
 		message, _ := io.ReadAll(backendConn)
 

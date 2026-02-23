@@ -57,3 +57,34 @@ button {
   background-color: #555;
   color: white;
 }
+
+.textarea-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.textarea-wrapper textarea {
+  width: 100vw;
+  min-height: 50vw;
+  box-sizing: border-box;
+  padding: 12px;
+  padding-bottom: 50px;
+  resize: vertical;
+}
+
+.floating-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+
+  padding: 8px 16px;
+  background-color: #8a5cf6;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.floating-btn:hover {
+  background-color: #8a5cf6;
+}

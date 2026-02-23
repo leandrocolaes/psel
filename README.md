@@ -6,7 +6,9 @@ O projeto visa estruturar o básico de um backend Go usando proxy para o PSEl do
 
 ## Projeto
 A parte do gerenciamento central de request é lidado com o proxy que separa para os dois server, backend e post, depedendo do método do request.
+
 GET requests do client(navegador) são enviados do proxy ao backend que enviará corretamente para o proxy e posteriormente para o client.
+
 POST requests são enviados para o post server que irá manipular os arquivos md para serem utilizados pelo backend
 
 ## Trajetória

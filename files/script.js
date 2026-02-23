@@ -16,14 +16,14 @@ async function loadText(filename) {
     console.error("Error loading the text file:", error);
   }
 }
-async function createFile(filename) {
+async function postFile(filename, path, text) {
   try {
-    await fetch("createFile", {
+    await fetch(path, {
       method: "POST",
       headers: {
         "Content-Type": "text/plain",
       },
-      body: filename,
+      body: filename + "\n" + text,
     });
   } catch (error) {
     console.error("erro: ", error);
@@ -49,17 +49,23 @@ document.addEventListener("DOMContentLoaded", () => {
   if (confirmBtn) {
     confirmBtn.addEventListener("click", () => {
       const filename = fileInput.value;
-      createFile(filename);
+      postFile(filename, "createFile", "");
       modal.close();
       fileInput.value = ""; // Clear the text box
 
       main.innerHTML = "";
-      main.innerHTML = `
-      <div
-        id="homepage-container"
-        style="white-space: pre; font-family: monospace; overflow-x: auto"
-      ></div> `;
+      main.innerHTML = `<div class="textarea-wrapper">
+  <textarea class="full-width-element" placeholder="Type your message here..."></textarea>
+  <button id="save" class="floating-btn">Save</button>
+</div>`;
       loadText(filename);
+      const textarea = document.querySelector(".full-width-element");
+      const save = document.getElementById("save");
+      if (save && textarea) {
+        save.addEventListener("click", () => {
+          postFile(filename, "saveFile", textarea.value);
+        });
+      }
     });
   }
   if (findFile) {
