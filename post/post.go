@@ -63,11 +63,12 @@ func handleConn(conn net.Conn) {
 	path := strings.TrimSpace(lines[0])
 	textData := strings.Join(lines[2:], "\n")
 
-	if path == "createFile" {
+	switch path {
+	case "createFile":
 		createFile(filename[:len(filename)-1])
-	} else {
+	case "saveFile":
 		saveFile(filename, textData)
+		fmt.Printf("Resquest: %s", Request)
+		fmt.Printf("Conteúdo escrito: %s", textData)
 	}
-	fmt.Printf("Resquest: %s", Request)
-	fmt.Printf("Conteúdo escrito: %s", textData)
 }
