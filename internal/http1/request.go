@@ -16,6 +16,37 @@ type Request struct {
 	Body    []byte
 }
 
+func checkRequest(req *Request) (*Request, error) {
+	if req == nil {
+		return nil, fmt.Errorf("struct vazia")
+	}
+
+	if req.Method == "" {
+		return nil, fmt.Errorf("falta method")
+	}
+
+	if req.Target == "" {
+		return nil, fmt.Errorf("falta target")
+		// Talvez um tratamento de erro mandando para um site padrão ou site default para erro
+	}
+
+	if req.Version == "" {
+		return nil, fmt.Errorf("falta version")
+	}
+
+	if len(req.Body) > 0 {
+		if req.Headers == nil {
+			req.Headers = make(map[string]string)
+		}
+		if req.Headers["content-length"] != strconv.Itoa(len(req.Body)) {
+			req.Headers["content-length"] = strconv.Itoa(len(req.Body))
+			return req, nil
+		}
+	}
+
+	return req, nil
+}
+
 func ParseRequest(r *bufio.Reader) (*Request, error) {
 	req := &Request{
 		Headers: make(map[string]string),
@@ -81,4 +112,33 @@ func ParseRequest(r *bufio.Reader) (*Request, error) {
 	}
 
 	return req, nil
+}
+
+func (req *Request) Write(w io.Writer) error { //o que é um io.Writer?
+	//verificando a integridade do req
+	req, err := checkRequest(req)
+	if err != nil {
+		return err
+		//será q o correto deverá ser enviado um nil e não um err?
+	}
+
+	//escrevendo no w
+	if _, err := fmt.Fprintf(w, "%s %s %s\r\n", req.Method, req.Target, req.Version); err != nil {
+		return err
+	}
+	for k, v := range req.Headers {
+		if _, err := fmt.Fprintf(w, "%s: %s\r\n", k, v); err != nil {
+			return err
+		}
+	}
+	if _, err := fmt.Fprintf(w, "\r\n"); err != nil {
+		return err
+	}
+	if len(req.Body) > 0 {
+		if _, err := w.Write(req.Body); err != nil {
+			return err
+		}
+	}
+
+	return nil
 }

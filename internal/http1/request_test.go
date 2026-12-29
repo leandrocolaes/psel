@@ -87,3 +87,70 @@ func TestParseFragmentado(t *testing.T) {
 	}
 
 }
+
+// Só para testar o Test
+func TestWriteDefault(t *testing.T) {
+	request := "GET /index.html HTTP/1.1\r\nHost: localhost:8080\r\n\r\n"
+	r := bufio.NewReader(strings.NewReader(request))
+	var buf bytes.Buffer
+
+	esperado, err := ParseRequest(r)
+	if err != nil {
+		t.Fatalf("Erro no ParseRequest")
+	}
+	err = esperado.Write(&buf)
+	if err != nil {
+		t.Fatalf("Erro ao transformar o Request em strig %v", err)
+	}
+
+	obtido, err := ParseRequest(bufio.NewReader(strings.NewReader(buf.String())))
+	if err != nil {
+		t.Errorf("Erro ao transformar o buf do Write em um Request: %v", err)
+	}
+
+	if !reflect.DeepEqual(esperado, obtido) {
+		t.Errorf("esperado: %+v obtido: %+v", request, obtido)
+	}
+}
+
+func TestWriteBody(t *testing.T) {
+	request := "POST /api/items HTTP/1.1\r\n" +
+		"Host: localhost:8080\r\n" +
+		"Content-Type: text/plain\r\n" +
+		"User-Agent: test-client/1.0\r\n" +
+		"Content-Length: 11\r\n" +
+		"\r\n" +
+		"hello world"
+
+	r := bufio.NewReader(strings.NewReader(request))
+	var buf bytes.Buffer
+
+	esperado, err := ParseRequest(r)
+	if err != nil {
+		t.Fatalf("Erro no ParseRequest")
+	}
+	err = esperado.Write(&buf)
+	if err != nil {
+		t.Fatalf("Erro ao transformar o Request em strig %v", err)
+	}
+
+	obtido, err := ParseRequest(bufio.NewReader(strings.NewReader(buf.String())))
+	if err != nil {
+		t.Errorf("Erro ao transformar o buf do Write em um Request: %v", err)
+	}
+
+	if !reflect.DeepEqual(esperado, obtido) {
+		t.Errorf("esperado: %+v obtido: %+v", request, obtido)
+	}
+}
+
+func TestWriteErrorCheckRequest(t *testing.T) {
+	esperado := &Request{Method: "REMOVE", Version: "HTTP/1.1"}
+	var buf bytes.Buffer
+
+	err := esperado.Write(&buf)
+	if err == nil {
+		t.Fatalf("Deveria ter retornado erro")
+	}
+
+}
